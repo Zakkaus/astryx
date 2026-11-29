@@ -115,6 +115,31 @@ export function isVisiblyFocusable(el: HTMLElement): boolean {
 }
 
 /**
+ * Whether a `display: none` ancestor inside `container` (the container
+ * included) hides the element, such as a wrapper hidden at some widths.
+ * `isVisiblyFocusable` reads only the element's own display, because a
+ * focus return reads it too. Internal.
+ */
+export function isInsideHiddenWrapper(
+  element: HTMLElement,
+  container: HTMLElement,
+): boolean {
+  if (typeof window === 'undefined' || !window.getComputedStyle) {
+    return false;
+  }
+  for (
+    let node = element.parentElement;
+    node != null && node !== container.parentElement;
+    node = node.parentElement
+  ) {
+    if (window.getComputedStyle(node).display === 'none') {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
  * Get all focusable elements within a container.
  *
  * Exported for menus that place their own Tab stops inside a trapped layer
