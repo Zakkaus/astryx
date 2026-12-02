@@ -155,8 +155,16 @@ export const docs = {
     {
       name: 'numberOfMonths',
       type: '1 | 2',
-      description: 'Number of months in the calendar.',
+      description:
+        'Number of months in the popover calendar. The bottom sheet lays out its own months.',
       default: '2',
+    },
+    {
+      name: 'presentation',
+      type: "'popover' | 'bottom-sheet' | 'adaptive-bottom-sheet'",
+      description:
+        "The surface that collects the range. 'adaptive-bottom-sheet' opens a bottom sheet under a coarse primary pointer (a phone or a tablet, at any width) and the popover otherwise. 'popover' keeps the popover on every device; 'bottom-sheet' shows the sheet on every device. In the sheet, months scroll vertically under one weekday row on a compact screen and sit two side by side otherwise. The first tap marks a start and the second ends the range, which onChange reports then; Apply closes the sheet, and closing it with only a start marked keeps the value.",
+      default: "'adaptive-bottom-sheet'",
     },
     {
       name: 'weekStartsOn',
@@ -208,7 +216,7 @@ export const docs = {
   },
   usage: {
     description:
-      'DateRangeInput lets users select a start and end date from a dual-month calendar popover. Use it for filtering data by time period, report generation, analytics dashboards, and booking flows.',
+      'DateRangeInput lets users select a start and end date from a dual-month calendar popover, or from a bottom sheet of scrolling months on a phone or a tablet. Use it for filtering data by time period, report generation, analytics dashboards, and booking flows.',
     bestPractices: [
       {
         guidance: true,
@@ -234,6 +242,11 @@ export const docs = {
         guidance: true,
         description:
           'Provide clear labels and descriptions so users understand what the range controls.',
+      },
+      {
+        guidance: true,
+        description:
+          'Keep the adaptive default so touch users pick in the bottom sheet. Set presentation="popover" only where the popover must show on every device.',
       },
       {
         guidance: false,
@@ -279,7 +292,7 @@ export const docs = {
         name: 'Calendar popover',
         required: true,
         description:
-          'A dual-month calendar grid with range selection and hover preview.',
+          'A dual-month calendar grid with range selection and hover preview. Under a coarse pointer a bottom sheet titled with the label takes its place: scrolling months and a pinned Apply button.',
       },
       {
         name: 'Preset sidebar',
@@ -310,7 +323,7 @@ export const docs = {
 /** @type {import('@astryxdesign/cli/authoring').ComponentTranslationDoc} */
 export const docsDense = {
   description:
-    'date range picker with dual-month calendar popover and preset ranges',
+    'date range picker with dual-month calendar popover (bottom sheet of scrolling months under a coarse pointer) and preset ranges',
   usage: {
     description:
       'DateRangeInput lets users select start+end dates from a dual-month calendar. Use for filtering, reports, analytics, and booking.',
@@ -385,7 +398,9 @@ export const docsDense = {
     statusVariant:
       'How status message is placed: attached overlaps below input; detached floats below w/ spacing; tooltip hides the box and shows it on the status icon.',
     labelTooltip: 'tooltip via info icon at label end',
-    numberOfMonths: 'months in calendar (default 2)',
+    numberOfMonths: 'months in the popover calendar (default 2)',
+    presentation:
+      "surface: 'adaptive-bottom-sheet' (default; sheet under a coarse pointer, popover otherwise), 'popover', or 'bottom-sheet'; in the sheet the 1st tap marks a start, the 2nd ends + emits the range, Apply closes",
     calendar:
       "calendar for the trigger text + popover calendar (default: provider's, else 'gregory'); values and presets stay Gregorian ISO; no typed entry; non-Gregorian-aligned calendars need Temporal (native or app-loaded polyfill), else Gregorian",
     weekStartsOn:
